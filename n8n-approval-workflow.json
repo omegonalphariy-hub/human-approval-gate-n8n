@@ -27,7 +27,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\n  \"action\": \"transfer_funds\",\n  \"description\": \"Transfer $5,000 to Vendor (Invoice #4092)\",\n  \"context\": {\n    \"amount\": \"$5,000\",\n    \"invoice\": \"#4092\"\n  },\n  \"timeout_seconds\": 120,\n  \"telegram_chat_id\": \"YOUR_TELEGRAM_CHAT_ID\",\n  \"callback_url\": \"{{ $execution.resumeUrl }}\"\n}",
+        "jsonBody": "={\n  \"action\": \"transfer_funds\",\n  \"description\": \"Transfer $5,000 to Vendor (Invoice #4092)\",\n  \"context\": {\n    \"amount\": \"$5,000\",\n    \"invoice\": \"#4092\"\n  },\n  \"timeout_seconds\": 300,\n  \"telegram_chat_id\": \"YOUR_TELEGRAM_CHAT_ID\",\n  \"callback_url\": \"{{ $execution.resumeUrl }}\"\n}",
         "options": {}
       },
       "id": "0d2d07b9-31e8-4ef0-9982-f8c519c4f187",
@@ -42,6 +42,10 @@
     {
       "parameters": {
         "resume": "webhook",
+        "limitWaitTime": true,
+        "limitType": "afterTimeInterval",
+        "resumeAmount": 6,
+        "resumeUnit": "minutes",
         "options": {}
       },
       "id": "ab513692-ae39-4f36-9508-d38769e1a884",
@@ -59,7 +63,7 @@
         "conditions": {
           "string": [
             {
-              "value1": "={{ $json.body.status }}",
+              "value1": "={{ $json.body?.status || 'TIMEOUT' }}",
               "value2": "APPROVED"
             }
           ],
