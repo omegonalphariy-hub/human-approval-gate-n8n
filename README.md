@@ -42,7 +42,7 @@ X-API-Key: ag_live_YOUR_API_KEY_HERE
     "amount": "$5,000",
     "invoice": "#4092"
   },
-  "timeout_seconds": 120,
+  "timeout_seconds": 300,
   "telegram_chat_id": "YOUR_TELEGRAM_CHAT_ID",
   "callback_url": "https://your-n8n-instance/webhook-waiting/..."
 }
@@ -57,7 +57,7 @@ X-API-Key: ag_live_YOUR_API_KEY_HERE
   "decided_at": "2026-12-22T11:15:30Z"
 }
 ```
-The **Is Approved?** node checks strictly for `{{ $json.body.status }} === "APPROVED"`. Any other status—or an expired timeout—routes to **Action Denied**.
+The **Is Approved?** node checks strictly for `{{ $json.body.status }} === "APPROVED"`. The **Wait** node also enforces a 6-minute `Limit Wait Time` failsafe on top of the gateway's 300s TTL, so any other status, expired timeout, or missed callback routes to **Action Denied**.
 
 ---
 
